@@ -1,6 +1,6 @@
 ifneq ($(filter rk312% rk322% rk3288 rk3328 rk3368 rk3399 rk3399pro px3 px5, $(TARGET_BOARD_PLATFORM)), )
 $(info 'building rk_tee_user v1')
-else
+else ifneq ($(filter px30 rk3358 rk3326 rk3528 rk356% rk3562 rk3588 rk3576, $(TARGET_BOARD_PLATFORM)), )
 $(info 'building rk_tee_user v2')
 
 LOCAL_PATH := $(call my-dir)
