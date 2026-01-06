@@ -6,4 +6,4 @@
 *.dmp
 *.map
 *.patch
-/out
+*/out
