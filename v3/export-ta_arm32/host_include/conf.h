@@ -8,12 +8,13 @@
 /* CFG_ATTESTATION_PTA is not set */
 #define CFG_ATTESTATION_PTA_KEY_SIZE 3072
 /* CFG_AUTO_MAX_PA_BITS is not set */
-#define CFG_BOOT_INIT_CURRENT_THREAD_CORE_LOCAL 1
 /* CFG_BOOT_SECONDARY_REQUEST is not set */
 #define CFG_BUILD_IN_TREE_TA 1
 /* CFG_CALLOUT is not set */
 #define CFG_CC_OPT_LEVEL s
 #define CFG_COMPAT_GP10_DES 1
+#define CFG_CONSOLE_RUNTIME_LOG_LEVEL 0
+/* CFG_CONSOLE_RUNTIME_SET is not set */
 #define CFG_CORE_ARM64_PA_BITS 32
 #define CFG_CORE_ASLR 1
 /* CFG_CORE_ASYNC_NOTIF is not set */
@@ -152,7 +153,7 @@
 #define CFG_GIC 1
 #define CFG_GP_SOCKETS 1
 /* CFG_HALT_CORES_ON_PANIC is not set */
-#define CFG_HALT_CORES_ON_PANIC_SGI 15
+#define CFG_HALT_CORES_SGI 15
 #define CFG_HMAC_64_1024_RANGE 1
 /* CFG_HWRNG_PTA is not set */
 #define CFG_HWSUPP_MEM_PERM_PXN 1
@@ -162,6 +163,7 @@
 #define CFG_IN_TREE_EARLY_TAS rk_uboot_storage/1b484ea5-698b-4142-82b8-3acf16e99e2a
 #define CFG_KERN_LINKER_ARCH aarch64
 #define CFG_KERN_LINKER_FORMAT elf64-littleaarch64
+#define CFG_LIBUTILS_WITH_COMPILER_RT 1
 #define CFG_LIBUTILS_WITH_ISOC 1
 /* CFG_LOCKDEP is not set */
 #define CFG_LOCKDEP_RECORD_STACK 1
@@ -171,13 +173,14 @@
 /* CFG_MEMTAG is not set */
 #define CFG_MMAP_REGIONS 13
 #define CFG_MSG_LONG_PREFIX_MASK 0x1a
+/* CFG_MULTI_CORE_HALTING is not set */
 #define CFG_NEX_DYN_VASPACE_SIZE (1024 * 1024)
 /* CFG_NOTIF_TEST_WD is not set */
 /* CFG_NS_VIRTUALIZATION is not set */
 #define CFG_NUM_THREADS 2
 /* CFG_OPTEE_REVISION_EXTRA is not set */
 #define CFG_OPTEE_REVISION_MAJOR 4
-#define CFG_OPTEE_REVISION_MINOR 6
+#define CFG_OPTEE_REVISION_MINOR 8
 #define CFG_OS_REV_REPORTS_GIT_SHA1 1
 #define CFG_OTP_SUPPORT 1
 /* CFG_PAGED_USER_TA is not set */
@@ -209,7 +212,7 @@
 #define CFG_RK_FW_ENCRYPT_KEY 1
 #define CFG_RK_KEYLAD 1
 #define CFG_RK_OEM_ENCRYPT_DATA 1
-/* CFG_RK_OEM_ESCK_KEY is not set */
+#define CFG_RK_OEM_ESCK_KEY 1
 /* CFG_RK_OEM_HDCP_KEY is not set */
 /* CFG_RK_OEM_NS_OTP is not set */
 #define CFG_RK_OEM_OTP_KEY 1
@@ -238,6 +241,7 @@
 /* CFG_SCMI_MSG_USE_CLK is not set */
 /* CFG_SCMI_PTA is not set */
 /* CFG_SCMI_SCPFW is not set */
+/* CFG_SCMI_SCPFW_FROM_DT is not set */
 /* CFG_SCTLR_ALIGNMENT_CHECK is not set */
 #define CFG_SECSTOR_TA 1
 #define CFG_SECSTOR_TA_MGMT_PTA 1
@@ -292,6 +296,7 @@
 #define CFG_TEE_TA_LOG_LEVEL 2
 /* CFG_TEE_TA_MALLOC_DEBUG is not set */
 /* CFG_TRANSFER_LIST is not set */
+/* CFG_TRANSFER_LIST_TEST is not set */
 /* CFG_ULIBS_MCOUNT is not set */
 /* CFG_ULIBS_SHARED is not set */
 #define CFG_UNWIND 1
