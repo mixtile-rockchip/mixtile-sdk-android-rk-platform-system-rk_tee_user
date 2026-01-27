@@ -4,7 +4,7 @@ link-script-dep$(sm) = $(link-out-dir$(sm))/.ta.ld.d
 
 SIGN_ENC ?= $(PYTHON3) $(ta-dev-kit-dir$(sm))/scripts/sign_encrypt.py
 #TA_SIGN_KEY ?= $(ta-dev-kit-dir$(sm))/keys/default_ta.pem
-TA_SIGN_KEY := $(ta-dev-kit-dir$(sm))/keys/rk_privkey.pem
+TA_SIGN_KEY ?= $(ta-dev-kit-dir$(sm))/keys/rk_privkey.pem
 
 ifneq ($(wildcard $(ta-dev-kit-dir$(sm))/keys),)
 ifneq ($(TA_SIGN_KEY), $(wildcard $(TA_SIGN_KEY)))

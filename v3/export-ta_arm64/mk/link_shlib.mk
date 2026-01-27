@@ -5,7 +5,7 @@ link-out-dir = $(out-dir)
 
 SIGN ?= $(TA_DEV_KIT_DIR)/scripts/sign_encrypt.py
 #TA_SIGN_KEY ?= $(TA_DEV_KIT_DIR)/keys/default_ta.pem
-TA_SIGN_KEY := $(TA_DEV_KIT_DIR)/keys/rk_privkey.pem
+TA_SIGN_KEY ?= $(TA_DEV_KIT_DIR)/keys/rk_privkey.pem
 
 ifneq ($(TA_SIGN_KEY), $(wildcard $(TA_SIGN_KEY)))
 TA_SIGN_KEY := $(TA_DEV_KIT_DIR)/keys/oem_privkey.pem

@@ -1,5 +1,5 @@
 # auto-generated TEE configuration file
-# TEE version 4.8.0-158-g58d92346f
+# TEE version 4.8.0-161-g2f407f43e
 # CFG_AES_GCM_TABLE_BASED is not set 
 set(CFG_ARM32_ta_arm32 y)
 set(CFG_ARM64_core y)

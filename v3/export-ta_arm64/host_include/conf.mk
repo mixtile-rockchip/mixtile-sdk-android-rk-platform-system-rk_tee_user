@@ -1,5 +1,5 @@
 # auto-generated TEE configuration file
-# TEE version 4.8.0-158-g58d92346f
+# TEE version 4.8.0-161-g2f407f43e
 ARCH=arm
 PLATFORM=rockchip
 PLATFORM_FLAVOR=rk3538
