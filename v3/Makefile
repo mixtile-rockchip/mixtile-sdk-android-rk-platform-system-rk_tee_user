@@ -31,7 +31,7 @@ CROSS_COMPILE_TA ?= $(CROSS_COMPILE)
 .PHONY: all
 ifneq ($(wildcard $(TA_DEV_KIT_DIR)/host_include/conf.mk),)
 ifeq ($(BUILD_CA),y)
-all: xtest rk_test ta test_plugin rk_anti_copy_board
+all: xtest rk_test ta extra_app test_plugin rk_anti_copy_board
 else
 all: ta
 endif
@@ -39,6 +39,14 @@ else
 all:
 	$(q)echo "TA_DEV_KIT_DIR is not correctly defined" && false
 endif
+
+.PHONY: extra_app
+extra_app:
+	$(q)[ ! -d host/extra_app ] || \
+	    $(MAKE) -C host/extra_app CROSS_COMPILE="$(CROSS_COMPILE_HOST)" \
+				--no-builtin-variables \
+				O=$(out-dir)/extra_app  \
+				$@
 
 .PHONY: xtest
 xtest:

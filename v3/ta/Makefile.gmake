@@ -45,6 +45,10 @@ ifeq ($(CFG_TA_BTI),y)
 TA_DIRS += bti_test
 endif
 
+ifneq ($(wildcard extra_app/.),)
+TA_DIRS += extra_app
+endif
+
 .PHONY: all
 all: ta
 
