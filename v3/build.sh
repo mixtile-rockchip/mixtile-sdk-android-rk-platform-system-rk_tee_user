@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -e
 WORK_DIR_TOP=$(cd `dirname $0` ; pwd)
 
 #./build.sh or ./build.sh 3232 to compile CA TA with 32 bits
@@ -34,25 +34,36 @@ else
 fi
 
 function check_toolchain32(){
-	if [ ! -d "$TOOLCHAIN_PREBUILTS/$TOOLCHAIN_PATH_ARM32" ]; then
-		echo "Toolchain error! Need toolchain version: $TOOLCHAIN_PATH_ARM32"
+	if [ ! -d "$TOOLCHAIN_PREBUILTS/$TOOLCHAIN_PATH_ARM32" ] && [ ! -d "$TOOLCHAIN_PATH_ARM32" ]; then
+		echo "Toolchain32 error! Need toolchain version: $TOOLCHAIN_PATH_ARM32"
 		echo "You can get it from following address:"
 		echo "https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-a/downloads"
-		exit
+		exit -1
 	fi
 }
 
 function check_toolchain64(){
-	if [ ! -d "$TOOLCHAIN_PREBUILTS/$TOOLCHAIN_PATH_AARCH64" ]; then
-		echo "Toolchain error! Need toolchain version: $TOOLCHAIN_PATH_AARCH64"
+	if [ ! -d "$TOOLCHAIN_PREBUILTS/$TOOLCHAIN_PATH_AARCH64" ] && [ ! -d "$TOOLCHAIN_PATH_AARCH64" ]; then
+		echo "Toolchain64 error! Need toolchain version: $TOOLCHAIN_PATH_AARCH64"
 		echo "You can get it from following address:"
 		echo "https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-a/downloads"
-		exit
+		exit -1
 	fi
 }
 
-AARCH64_TOOLCHAIN=$TOOLCHAIN_PREBUILTS/$TOOLCHAIN_PATH_AARCH64/$CROSS_COMPILE64
-ARM32_TOOLCHAIN=$TOOLCHAIN_PREBUILTS/$TOOLCHAIN_PATH_ARM32/$CROSS_COMPILE32
+if [ -z "$AARCH64_TOOLCHAIN" ]; then
+	AARCH64_TOOLCHAIN=$TOOLCHAIN_PREBUILTS/$TOOLCHAIN_PATH_AARCH64/$CROSS_COMPILE64
+else
+	AARCH64_TOOLCHAIN=`readlink -f $AARCH64_TOOLCHAIN`
+	TOOLCHAIN_PATH_AARCH64=`dirname $AARCH64_TOOLCHAIN`
+fi
+
+if [ -z "$ARM32_TOOLCHAIN" ]; then
+	ARM32_TOOLCHAIN=$TOOLCHAIN_PREBUILTS/$TOOLCHAIN_PATH_ARM32/$CROSS_COMPILE32
+else
+	ARM32_TOOLCHAIN=`readlink -f $ARM32_TOOLCHAIN`
+	TOOLCHAIN_PATH_ARM32=`dirname $ARM32_TOOLCHAIN`
+fi
 
 make TA_DEV_KIT_DIR=$WORK_DIR_TOP/export-ta_arm32 clean
 
